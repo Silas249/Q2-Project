@@ -17,7 +17,12 @@ public class Screen extends JPanel implements KeyListener{
 	private StopWatch watch;
 	// set up a font object
 	private Font font;
-	//boolean
+	//boolean begin
+	private boolean begin;
+	// level var
+	private int level;
+	//game object
+	private SwordGame game;
 
 
 	// Constructor that initializes a Screen object
@@ -27,7 +32,8 @@ public class Screen extends JPanel implements KeyListener{
 		addKeyListener(this);
 		// set the font
 		font = new Font("Arial", Font.BOLD, 50); 
-		
+		game= new swordGame();
+
 		
 
 
@@ -63,7 +69,7 @@ public class Screen extends JPanel implements KeyListener{
 			} catch(InterruptedException ex) {
 			    Thread.currentThread().interrupt();
 			}
-			
+			runGame(g, level, watch);
 		    //repaint the graphics drawn
 		    repaint();
 		}
