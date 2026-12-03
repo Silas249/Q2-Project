@@ -4,7 +4,7 @@ import javax.swing.JFrame;
 // Create a JFrame and add a JPanel to create a rainy day scene
 public class Runner {
 	public static void main( String[] args ){
-		JFrame frame = new JFrame("Timer Example");
+		JFrame frame = new JFrame("Sword against Idiots");
 		
 		Screen panel = new Screen();
 		frame.add(panel);

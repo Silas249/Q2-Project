@@ -16,6 +16,7 @@ public class Screen extends JPanel implements KeyListener{
 
 	// set up a font object
 	private Font font;
+	//game object
 	private SwordGame game;
 
 
@@ -26,9 +27,8 @@ public class Screen extends JPanel implements KeyListener{
 		addKeyListener(this);
 		// set the font
 		font = new Font("Arial", Font.BOLD, 50); 
-		game= new SwordGame();
-		// instantiate / initialize instance variables
-
+		//game set
+		game= new SwordGame(font);
 		}
 	
 	// JPanel method that sets the size of the JPanel
@@ -69,17 +69,30 @@ public class Screen extends JPanel implements KeyListener{
 	// Interpret key clicks
 	@Override
 	public void keyPressed(KeyEvent e) {
-		//start screen remove
+		//start screen remove with space bar
 		if (e.getKeyCode() == 32) {
 			game.changeLevel(1, true);
 		}
-
-
+		if (game.getLevel()==1||game.getLevel()==2){
+			if (e.getKeyCode()==68){
+				game.changeFace(1);
+			}
+			if (e.getKeyCode()==68){
+				game.changeFace(2);
+			}
+			if (e.getKeyCode()==65){
+				game.changeFace(3);
+			}
+		}
 	}
 
 
 	@Override
-	public void keyReleased(KeyEvent e) {}
+	public void keyReleased(KeyEvent e) {
+		if (e.getKeyCode() == 65/*a*/||e.getKeyCode() == 83/*s*/||e.getKeyCode() == 68/*d*/){
+			game.changeFace(0);
+		}
+	}
 	@Override
 	public void keyTyped(KeyEvent e) {}
 	
