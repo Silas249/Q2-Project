@@ -9,19 +9,13 @@ import java.awt.event.KeyEvent;
 import java.awt.Font;
 
 
-// This class creates and draws a rainy day scene on a JPanel
+// This class makes screen for the game
 public class Screen extends JPanel implements KeyListener{
 
 
-	// used to set up a timer based on System time
-	private StopWatch watch;
+
 	// set up a font object
 	private Font font;
-	//boolean begin
-	private boolean begin;
-	// level var
-	private int level;
-	//game object
 	private SwordGame game;
 
 
@@ -32,13 +26,9 @@ public class Screen extends JPanel implements KeyListener{
 		addKeyListener(this);
 		// set the font
 		font = new Font("Arial", Font.BOLD, 50); 
-		game= new swordGame();
-
-		
-
-
+		game= new SwordGame();
 		// instantiate / initialize instance variables
-		watch = new StopWatch();
+
 		}
 	
 	// JPanel method that sets the size of the JPanel
@@ -53,8 +43,8 @@ public class Screen extends JPanel implements KeyListener{
 	@Override
 	public void paintComponent(Graphics g){
 		super.paintComponent(g);
-		
-		
+		//draws game
+		game.runGame(g);
 	}
 
 
@@ -69,7 +59,7 @@ public class Screen extends JPanel implements KeyListener{
 			} catch(InterruptedException ex) {
 			    Thread.currentThread().interrupt();
 			}
-			runGame(g, level, watch);
+			
 		    //repaint the graphics drawn
 		    repaint();
 		}
@@ -79,11 +69,9 @@ public class Screen extends JPanel implements KeyListener{
 	// Interpret key clicks
 	@Override
 	public void keyPressed(KeyEvent e) {
-		if (e.getKeyCode() == 32) {    // space bar
-			if (!begin){
-				watch.start();
-            	begin=true;
-			}
+		//start screen remove
+		if (e.getKeyCode() == 32) {
+			game.changeLevel(1, true);
 		}
 
 

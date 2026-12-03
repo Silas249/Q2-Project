@@ -5,12 +5,11 @@ import java.awt.Dimension;
 
 public class Qeulpolopfthnplu{
     //instance vars
-    private int health, face, swordFace;
+    private int health, face;
     private Color beige, grey, green;
     public Qeulpolopfthnplu(int health){
         this.health=health;
         face=0;
-        swordFace=0;
         beige= new Color(245, 245, 220);
         green= new Color(0,255,0);
     }
@@ -21,7 +20,7 @@ public class Qeulpolopfthnplu{
     }
     //draw player
     public void drawPlayer(Graphics g){
-        if(face=0){
+        if(face==0){
             g.fillRect(0,0,0,0);
         }
         g.fillOval(380,380,40,40);
@@ -29,10 +28,6 @@ public class Qeulpolopfthnplu{
     //get face
     public int getFace(){
         return face;
-    }
-    //get sword face
-    public int getSwordFace(){
-        return swordFace;
     }
     //get health
     public int getHealth(){
