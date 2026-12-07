@@ -73,17 +73,22 @@ public class Screen extends JPanel implements KeyListener{
 		if (e.getKeyCode() == 32) {
 			game.changeLevel(1, true);
 		}
+		//9 goes from level 1 to 2
+		else if(e.getKeyCode() == 57){
+			game.changeLevel(2, true);
+		}
 		if (game.getLevel()==1||game.getLevel()==2){
 			if (e.getKeyCode()==68){
 				game.changeFace(1);
 			}
-			if (e.getKeyCode()==68){
+			if (e.getKeyCode()==83){
 				game.changeFace(2);
 			}
 			if (e.getKeyCode()==65){
 				game.changeFace(3);
 			}
 		}
+		
 	}
 
 

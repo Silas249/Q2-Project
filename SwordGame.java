@@ -34,9 +34,11 @@ public class SwordGame{
     }
     //Does Everything, calls everything, 
     public void runGame(Graphics g){
+        //start screen code
         if (level==0){
             StartScreen(g);
         }
+        // level 1 code
         else if(level==1){
             //enemies for level 1
             if(wave.length!=20){
@@ -45,6 +47,8 @@ public class SwordGame{
                     wave[i]= new Enemy(i);
                 }
             }
+            //draw background
+            drawBackground(g);
         }
     }
     //Start Screen
@@ -59,6 +63,11 @@ public class SwordGame{
         g.drawString("Purify the World, Qeulpolopfthnplu.",330,500);
         g.drawString("Make them Smart again.",360,600);
 
+    }
+    //Draw Background
+    private void drawBackground(Graphics g){
+        //the player
+        q.drawPlayer(g, face);
     }
     //face is 0 for north, 1 for east, 2 for south, 3 for west
     //change face
