@@ -81,11 +81,14 @@ public class Screen extends JPanel implements KeyListener{
 			if (e.getKeyCode()==68){
 				game.changeFace(1);
 			}
-			if (e.getKeyCode()==83){
+			else if (e.getKeyCode()==83){
 				game.changeFace(2);
 			}
-			if (e.getKeyCode()==65){
+			else if (e.getKeyCode()==65){
 				game.changeFace(3);
+			}
+			else if (e.getKeyCode()==87){
+				game.changeFace(0);
 			}
 		}
 		
@@ -94,9 +97,6 @@ public class Screen extends JPanel implements KeyListener{
 
 	@Override
 	public void keyReleased(KeyEvent e) {
-		if (e.getKeyCode() == 65/*a*/||e.getKeyCode() == 83/*s*/||e.getKeyCode() == 68/*d*/){
-			game.changeFace(0);
-		}
 	}
 	@Override
 	public void keyTyped(KeyEvent e) {}
