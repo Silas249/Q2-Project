@@ -17,13 +17,13 @@ public class SwordGame{
     //Set player
     private Qeulpolopfthnplu q;
     //level
-    private int level, face;
+    private int level, face, points;
     //font
     private Font font;
     //colors
-    private Color black, white, roadGrey, red;
+    private Color black, white, roadGrey, red, blue, lightBlue, green, lightGreen;
     //constructor
-    public SwordGame(Font font){
+    public SwordGame(){
         //set placeholder
         wave= new Enemy[1];
         //set face
@@ -32,13 +32,18 @@ public class SwordGame{
         level=0;
         //set character
         q= new Qeulpolopfthnplu(3);
+        //set points
         //set font
-        this.font=font;
+        font = new Font("Arial", Font.BOLD, 50);
         //set colors
         black=new Color(0,0,0);
         white=new Color(255,255,255);
         roadGrey=new Color(107, 110, 112);
         red=new Color(255,0,0);
+        blue=new Color(28, 112, 200);
+        lightBlue=new Color(173, 216, 230);
+        green=new Color(56, 128, 4);
+        lightGreen=new Color(124, 252, 0);
     }
     //Does Everything, calls everything, 
     public void runGame(Graphics g){
@@ -52,11 +57,43 @@ public class SwordGame{
             if(wave.length!=20){
                 wave= new Enemy[20];
                 for(int i=0;i<20;i++){
-                    wave[i]= new Enemy(i);
+                    wave[i]= new Enemy(i, 100);
+                }
+            }
+            //game logic
+            for(int i=0;i<20;i++){
+                if(wave[i].checkStatus(face)){
+                    q.hit();
                 }
             }
             //draw background
             drawBackground(g);
+            //advance
+            for(int i=0;i<20;i++){
+                wave[i].advance();
+            }
+        }
+        // level 2 code
+        else if(level==2){
+            //enemies for level 1
+            if(wave.length!=40){
+                wave= new Enemy[40];
+                for(int i=0;i<40;i++){
+                    wave[i]= new Enemy(i, 80);
+                }
+            }
+            //game logic
+            for(int i=0;i<40;i++){
+                if(wave[i].checkStatus(face)){
+                    q.hit();
+                }
+            }
+            //draw background
+            drawBackground(g);
+            //advance
+            for(int i=0;i<20;i++){
+                wave[i].advance();
+            }
         }
     }
     //Start Screen
@@ -78,12 +115,63 @@ public class SwordGame{
         g.setColor(roadGrey);
         g.fillRect(300,0,200,800);
         g.fillRect(0,300,800,200);
+        if(level==1){
+            g.setColor(green);
+            g.fillRect(0,0,300,300);
+            g.fillRect(500,0,300,300);
+            g.fillRect(0,500,300,300);
+            g.fillRect(500,500,300,300);
+            g.setColor(lightGreen);
+            //drawAngs(g);
+        }
+        else if(level==2){
+            g.setColor(blue);
+            g.fillRect(0,0,300,300);
+            g.fillRect(500,0,300,300);
+            g.fillRect(0,500,300,300);
+            g.fillRect(500,500,300,300);
+        }
         //the player
         q.drawPlayer(g, face);
         //enemies
+        if(level==1){
+            for(int i=0;i<20;i++){
+                    wave[i].drawEnemy(g);
+            }
+        }
         //UI
         drawUI(g, q.getHealth());
     }
+    //Draw Wave/Grass
+    /*private void drawAngs(Graphics g){
+        int x,y;
+        for(int i=0;i<10;i++){
+            x=(int)(Math.random()*210)+1;
+            y=(int)(Math.random()*260)+35;
+            g.drawLine(x, y+30,x+40,y);
+            g.drawLine(x+40,y,x+80,y+30);
+        }
+        for(int i=0;i<10;i++){
+            x=(int)(Math.random()*210)+1;
+            y=(int)(Math.random()*210)+1;
+            g.drawLine(x, y+30,x+40,y);
+            g.drawLine(x+40,y,x+80,y+30);
+        }
+        for(int i=0;i<10;i++){
+            x=(int)(Math.random()*210)+501;
+            y=(int)(Math.random()*210)+1;
+            g.drawLine(x, y+30,x+40,y);
+            g.drawLine(x+40,y,x+80,y+30);
+        }
+        for(int i=0;i<10;i++){
+            x=(int)(Math.random()*210)+1;
+            y=(int)(Math.random()*210)+1;
+            g.drawLine(x, y+30,x+40,y);
+            g.drawLine(x+40,y,x+80,y+30);
+        }
+    }
+    */
+    //instantiate x and y values in startup
     //Draw UI
     private void drawUI(Graphics g, int health){
         for(int i=0; i<3;i++){
@@ -103,7 +191,7 @@ public class SwordGame{
     //face is 0 for north, 1 for east, 2 for south, 3 for west
     //change face
     public void changeFace(int target){
-        if(target+1==face || target-1==face || target+3==face)
+        if(target+1==face || target-1==face || target+3==face || target-3==face)
         this.face=target;
     }
     public void changeLevel(int target, boolean check){

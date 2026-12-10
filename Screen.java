@@ -12,10 +12,6 @@ import java.awt.Font;
 // This class makes screen for the game
 public class Screen extends JPanel implements KeyListener{
 
-
-
-	// set up a font object
-	private Font font;
 	//game object
 	private SwordGame game;
 
@@ -25,10 +21,8 @@ public class Screen extends JPanel implements KeyListener{
         setLayout(null);
         setFocusable(true);
 		addKeyListener(this);
-		// set the font
-		font = new Font("Arial", Font.BOLD, 50); 
 		//game set
-		game= new SwordGame(font);
+		game= new SwordGame();
 		}
 	
 	// JPanel method that sets the size of the JPanel
@@ -75,6 +69,7 @@ public class Screen extends JPanel implements KeyListener{
 		}
 		//9 goes from level 1 to 2
 		else if(e.getKeyCode() == 57){
+			game.changeLevel(3, true);
 			game.changeLevel(2, true);
 		}
 		if (game.getLevel()==1||game.getLevel()==2){
