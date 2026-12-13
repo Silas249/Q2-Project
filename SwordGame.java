@@ -75,7 +75,7 @@ public class SwordGame{
         }
         // level 2 code
         else if(level==2){
-            //enemies for level 1
+            //enemies for level 2
             if(wave.length!=40){
                 wave= new Enemy[40];
                 for(int i=0;i<40;i++){

@@ -9,11 +9,10 @@ public class Enemy{
     private int distance;
     private Color[] enemyColors=new Color[3];
     public Enemy(int number, int spacing){
-        direction=(int)(Math.random()*5);
+        direction=(int)(Math.random()*4);
         distance=1000+number*spacing;
-        enemyColors[0]=new Color(110,110,110);//grey
-        enemyColors[1]=new Color(0,0,0);//black
-        enemyColors[2]=new Color(210,0,0);//red
+        enemyColors[0]=new Color(0,0,0);//black
+        enemyColors[1]=new Color(210,0,0);//red
         
     }
     public int getDirection(){
@@ -29,22 +28,51 @@ public class Enemy{
     }
     //enemy is 80*80 spinning eldritch blob
     public void drawEnemy(Graphics g){
+        int randex;
         if(distance<480){
             if(direction==0){
-                g.setColor(enemyColors[2]);
-                g.fillRect(360,360-distance, 80,80);
+                //constantly changing color to simulate chaos
+                for(int i=0; i<8;i++){
+                    for(int j=0;j<8;j++){
+                        randex=(int)(Math.random()*2);
+                        g.setColor(enemyColors[randex]);
+                        g.fillRect(360+j*10,360-distance+i*10,10,10);
+                    }
+                }
             }
+            //east
             if(direction==1){
-                g.setColor(enemyColors[2]);
-                g.fillRect(360+distance,360, 80,80);
+                //constantly changing color to simulate chaos
+                for(int i=0; i<8;i++){
+                    for(int j=0;j<8;j++){
+                        randex=(int)(Math.random()*2);
+                        g.setColor(enemyColors[randex]);
+                        g.fillRect(360+distance+j*10,360+i*10,10,10);
+                    }
+                }
             }
+            //south
             if(direction==2){
-                g.setColor(enemyColors[2]);
-                g.fillRect(360,360+distance, 80,80);
+                //constantly changing color to simulate chaos
+                for(int i=0; i<8;i++){
+                    for(int j=0;j<8;j++){
+                        randex=(int)(Math.random()*2);
+                        g.setColor(enemyColors[randex]);
+                        g.fillRect(360+j*10,360+distance+i*10,10,10);
+                    }
+                }
+                
             }
+            //west
             if(direction==3){
-                g.setColor(enemyColors[2]);
-                g.fillRect(360-distance,360, 80,80);
+                //constantly changing color to simulate chaos
+                for(int i=0; i<8;i++){
+                    for(int j=0;j<8;j++){
+                        randex=(int)(Math.random()*2);
+                        g.setColor(enemyColors[randex]);
+                        g.fillRect(360-distance+j*10,360+i*10,10,10);
+                    }
+                }
             }
         }
         
