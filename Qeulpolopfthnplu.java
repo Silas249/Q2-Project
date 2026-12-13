@@ -27,7 +27,7 @@ public class Qeulpolopfthnplu{
             g.fillRect(412,285,16,60);
             //cool
             g.setColor(lightGrey);
-            g.fillRect(419,290,4,60);
+            g.fillRect(418,290,4,60);
             //hilt
             g.setColor(gold);
             g.fillRect(415,345,10,20);
@@ -57,7 +57,7 @@ public class Qeulpolopfthnplu{
             g.fillRect(372,455,16,60);
             //cool
             g.setColor(lightGrey);
-            g.fillRect(379,450,4,60);
+            g.fillRect(378,450,4,60);
             //hilt
             g.setColor(gold);
             g.fillRect(375,435,10,20);

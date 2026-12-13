@@ -57,7 +57,7 @@ public class SwordGame{
             if(wave.length!=20){
                 wave= new Enemy[20];
                 for(int i=0;i<20;i++){
-                    wave[i]= new Enemy(i, 100);
+                    wave[i]= new Enemy(i, 115);
                 }
             }
             //game logic
@@ -79,7 +79,7 @@ public class SwordGame{
             if(wave.length!=40){
                 wave= new Enemy[40];
                 for(int i=0;i<40;i++){
-                    wave[i]= new Enemy(i, 80);
+                    wave[i]= new Enemy(i, 90);
                 }
             }
             //game logic
@@ -91,7 +91,7 @@ public class SwordGame{
             //draw background
             drawBackground(g);
             //advance
-            for(int i=0;i<20;i++){
+            for(int i=0;i<40;i++){
                 wave[i].advance();
             }
         }
@@ -136,6 +136,11 @@ public class SwordGame{
         //enemies
         if(level==1){
             for(int i=0;i<20;i++){
+                    wave[i].drawEnemy(g);
+            }
+        }
+        if(level==2){
+            for(int i=0;i<40;i++){
                     wave[i].drawEnemy(g);
             }
         }

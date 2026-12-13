@@ -50,7 +50,7 @@ public class Enemy{
         
     }
     public boolean checkStatus(int face){
-        if(face==direction && distance<120){
+        if(face==direction && distance<150){
             direction=4;
             return false;
         }
