@@ -16,7 +16,7 @@ public class SwordGame{
     private Enemy[] wave;
     //Set player
     private Qeulpolopfthnplu q;
-    //level
+    //level, points, face
     private int level, face, points;
     //font
     private Font font;
@@ -30,6 +30,10 @@ public class SwordGame{
         face=0;
         //set level
         level=0;
+        //set points
+        //-20 for getting hit
+        //+10 for every enemy cleared
+        points=0;
         //set character
         q= new Qeulpolopfthnplu(3);
         //set points
@@ -51,6 +55,10 @@ public class SwordGame{
         if (level==0){
             StartScreen(g);
         }
+        //end screen
+        else if(level==3 || q.getHealth()==0){
+            endScreen(g);
+        }
         // level 1 code
         else if(level==1){
             //enemies for level 1
@@ -64,6 +72,7 @@ public class SwordGame{
             for(int i=0;i<20;i++){
                 if(wave[i].checkStatus(face)){
                     q.hit();
+                    points=-20;
                 }
             }
             //draw background
@@ -71,6 +80,16 @@ public class SwordGame{
             //advance
             for(int i=0;i<20;i++){
                 wave[i].advance();
+            }
+            //change level
+            for(int i=0;i<20;i++){
+                if(wave[i].getDirection()!=4){
+                    break;
+                }
+                if (i==19){
+                    q.setHealth(3);
+                    level=2;
+                }
             }
         }
         // level 2 code
@@ -86,6 +105,7 @@ public class SwordGame{
             for(int i=0;i<40;i++){
                 if(wave[i].checkStatus(face)){
                     q.hit();
+                    points=-20;
                 }
             }
             //draw background
@@ -93,6 +113,15 @@ public class SwordGame{
             //advance
             for(int i=0;i<40;i++){
                 wave[i].advance();
+            }
+            //change level
+            for(int i=0;i<40;i++){
+                if(wave[i].getDirection()!=4){
+                    break;
+                }
+                if (i==39){
+                    level=3;
+                }
             }
         }
     }
@@ -109,6 +138,45 @@ public class SwordGame{
         g.drawString("Make them Smart again.",360,600);
 
     }
+    //End Screen
+    private void endScreen(Graphics g){
+        g.setColor(black);
+        g.fillRect(0,0,800,800);
+        g.setColor(white);
+        //point calculator
+        if(points<=0){
+            //level 2
+            if (level>1){
+                points+=200;
+                for(int i=0;i>40;i++){
+                    if(wave[i].getDirection()==4){
+                        points+=10;
+                        continue;
+                    }
+                    break;
+                }
+            }
+            //level 1
+            else{
+                for(int i=0;i>20;i++){
+                    if(wave[i].getDirection()==4){
+                        points+=10;
+                        continue;
+                    }
+                    break;
+                }
+            }
+        }
+        if(level==3){
+            g.drawString("You won!",380,300);
+        }
+        else{
+            g.drawString("You lose!",380,300);
+        }
+        String pointPrint= "Points:   " + points;
+        g.drawString(pointPrint,380,450);
+
+    }
     //Draw Background
     private void drawBackground(Graphics g){
         //the setting
@@ -122,7 +190,6 @@ public class SwordGame{
             g.fillRect(0,500,300,300);
             g.fillRect(500,500,300,300);
             g.setColor(lightGreen);
-            //drawAngs(g);
         }
         else if(level==2){
             g.setColor(blue);
@@ -147,35 +214,8 @@ public class SwordGame{
         //UI
         drawUI(g, q.getHealth());
     }
-    //Draw Wave/Grass
-    /*private void drawAngs(Graphics g){
-        int x,y;
-        for(int i=0;i<10;i++){
-            x=(int)(Math.random()*210)+1;
-            y=(int)(Math.random()*260)+35;
-            g.drawLine(x, y+30,x+40,y);
-            g.drawLine(x+40,y,x+80,y+30);
-        }
-        for(int i=0;i<10;i++){
-            x=(int)(Math.random()*210)+1;
-            y=(int)(Math.random()*210)+1;
-            g.drawLine(x, y+30,x+40,y);
-            g.drawLine(x+40,y,x+80,y+30);
-        }
-        for(int i=0;i<10;i++){
-            x=(int)(Math.random()*210)+501;
-            y=(int)(Math.random()*210)+1;
-            g.drawLine(x, y+30,x+40,y);
-            g.drawLine(x+40,y,x+80,y+30);
-        }
-        for(int i=0;i<10;i++){
-            x=(int)(Math.random()*210)+1;
-            y=(int)(Math.random()*210)+1;
-            g.drawLine(x, y+30,x+40,y);
-            g.drawLine(x+40,y,x+80,y+30);
-        }
-    }
-    */
+    
+      
     //instantiate x and y values in startup
     //Draw UI
     private void drawUI(Graphics g, int health){

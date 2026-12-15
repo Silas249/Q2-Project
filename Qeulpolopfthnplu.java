@@ -88,6 +88,10 @@ public class Qeulpolopfthnplu{
     public int getHealth(){
         return health;
     }
+    //set health
+    public void setHealth(int newHealth){
+        health=newHealth;
+    }
     //reduce health by one
     public void hit(){
         health-=1;
