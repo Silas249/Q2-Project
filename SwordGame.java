@@ -151,9 +151,10 @@ public class SwordGame{
                 for(int i=0;i>40;i++){
                     if(wave[i].getDirection()==4){
                         points+=10;
-                        continue;
                     }
-                    break;
+                    else{
+                        break;
+                    }
                 }
             }
             //level 1
@@ -161,9 +162,10 @@ public class SwordGame{
                 for(int i=0;i>20;i++){
                     if(wave[i].getDirection()==4){
                         points+=10;
-                        continue;
                     }
-                    break;
+                    else{
+                        break;
+                    }
                 }
             }
         }
