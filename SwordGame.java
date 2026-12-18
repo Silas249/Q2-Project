@@ -134,8 +134,10 @@ public class SwordGame{
         g.drawString("Your estimated IQ of 1,000,000,000,000 allows you to be worthy of the Sword of Smartness, the Bane of All Dim Bulbs",100,200);
         g.drawString("I will give you the Armor of Critical Thinking, it can endure the mental anguish of interacting with the idiots twice.",100,300);
         g.drawString("After, I will make no guarantees.",100,400);
+        g.drawString("Press WASD to change directions. You cannot turn all the way around in one go.",200,700);
         g.drawString("Purify the World, Qeulpolopfthnplu.",330,500);
         g.drawString("Make them Smart again.",360,600);
+        g.drawString("Press SPACE to continue",350,750);
 
     }
     //End Screen
